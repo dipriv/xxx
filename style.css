@@ -3267,7 +3267,7 @@ body.guest-mode-on .whatsapp-float { display: none; }
     background: rgba(255, 255, 255, .12);
 }
 
-/* Botão de voltar ao StreamHub (só aparece logado) */
+/* Botão de voltar ao xHub (só aparece logado) */
 .guest-btn-voltar-app {
     display: none;
     align-items: center;
