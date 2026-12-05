@@ -512,7 +512,7 @@ function alternarAbasLogin(modo) {
         titulo.innerText = "Recuperar Senha";
     } else {
         formLogin.classList.remove('hidden');
-        titulo.innerText = "StreamHub";
+        titulo.innerText = "xHub";
     }
 }
 
@@ -617,7 +617,7 @@ function checkSession() {
                             if(e.target.tagName !== 'BUTTON') abrirModalPerfil();
                         };
                         aviso.innerHTML = `
-                            <div style="font-weight:bold; margin-bottom:5px;">Novidade no StreamHub! 🎉</div>
+                            <div style="font-weight:bold; margin-bottom:5px;">Novidade no xHub! 🎉</div>
                             <p style="font-size:0.85rem; margin:0 0 10px 0; line-height:1.2rem;">Agora você pode personalizar seu perfil com nome, sobrenome e tema. <strong>Clique aqui para configurar!</strong></p>
                             <button onclick="event.stopPropagation(); document.getElementById('alert-novidade-perfil').remove()" style="background:var(--theme-color); border:none; color:#fff; padding:4px 10px; border-radius:3px; cursor:pointer; font-size:0.8rem; font-weight:bold;">Fechar</button>
                         `;
@@ -1509,7 +1509,7 @@ function canaisVinculadosParaBackup(cats) {
 
 function montarPacoteBackup(itens, cats) {
     return {
-        formato: "streamhub-backup",
+        formato: "xHub-backup",
         versao: 2,
         exportadoEm: new Date().toISOString(),
         midias: (itens || []).map(({ idFirebase, ...r }) => r),
@@ -1857,7 +1857,7 @@ function setupEventListeners() {
             } catch(err) {} finally { btn.innerText = "Capturar Dados"; }
         }
 
-        if (e.target.closest('#btn-export-all-json')) { if (database.length > 0 || Object.keys(canaisDinamicos || {}).length > 0) downloadJSON(montarPacoteBackup(database, null), "backup_completo_streamhub"); else uiAlert("Banco vazio!"); }
+        if (e.target.closest('#btn-export-all-json')) { if (database.length > 0 || Object.keys(canaisDinamicos || {}).length > 0) downloadJSON(montarPacoteBackup(database, null), "backup_completo_xHub"); else uiAlert("Banco vazio!"); }
         if (e.target.closest('#btn-submit-json-code')) {
             const val = document.getElementById('json-input-field')?.value.trim(); if(!val) return uiAlert("Cole o código JSON");
             try { let p = lerPacoteImportado(JSON.parse(val)); await processarInjecaoDeDadosAcumulativa(p.itens, p.canais); document.getElementById('json-input-field').value = ""; } catch(err) { uiAlert("JSON inválido."); }
@@ -2770,10 +2770,10 @@ function aplicarConfigGlobal() {
 
 // Logos, título e favicon configurados no painel gerencial (link externo ou base64)
 const LOGO_QUADRADA_PADRAO = "logo.png";
-const TITULO_PADRAO_SITE = document.title || "StreamHub";
+const TITULO_PADRAO_SITE = document.title || "xHub";
 function aplicarIdentidadeVisual(c) {
     c = c || {};
-    const nome = c.siteNome || "StreamHub";
+    const nome = c.siteNome || "xHub";
     const titulo = document.getElementById("bc-root");
     if (titulo) {
         if (c.logoExtenso) {
@@ -3033,7 +3033,7 @@ function preencherFormularioEstiloMaster() {
     const hex = document.getElementById("master-color-hex");
     if (hex) hex.innerText = cor.toUpperCase();
     const nome = document.getElementById("master-site-name");
-    if (nome) nome.value = c.siteNome || "StreamHub";
+    if (nome) nome.value = c.siteNome || "xHub";
     const tituloSite = document.getElementById("master-site-title");
     if (tituloSite) tituloSite.value = c.siteTitulo || "";
     [["master-logo-square", "logoQuadrada"], ["master-logo-wide", "logoExtenso"], ["master-favicon", "favicon"]].forEach(([id, k]) => {
@@ -3142,7 +3142,7 @@ document.addEventListener("DOMContentLoaded", () => {
             salvarConfigGlobal({
                 temaPadrao: tema,
                 corPadrao: document.getElementById("master-color-input").value,
-                siteNome: document.getElementById("master-site-name").value.trim() || "StreamHub",
+                siteNome: document.getElementById("master-site-name").value.trim() || "xHub",
                 siteTitulo: document.getElementById("master-site-title").value.trim(),
                 logoQuadrada: document.getElementById("master-logo-square").value.trim(),
                 logoExtenso: document.getElementById("master-logo-wide").value.trim(),
@@ -3479,7 +3479,7 @@ async function enviarArquivoParaTV(track, link) {
     if (!sessao) return;
     const info = new chrome.cast.media.MediaInfo(link, castMimeDoArquivo(link));
     info.metadata = new chrome.cast.media.GenericMediaMetadata();
-    info.metadata.title = (track && (track.título || track.titulo)) || "StreamHub";
+    info.metadata.title = (track && (track.título || track.titulo)) || "xHub";
     if (track && track.capa) info.metadata.images = [new chrome.cast.Image(track.capa)];
     const pedido = new chrome.cast.media.LoadRequest(info);
     pedido.autoplay = true;
@@ -3640,7 +3640,7 @@ function compartilharMidiaAtual() {
 
 // ==========================================
 // MENU DE OPÇÕES DE COMPARTILHAMENTO
-// Link do StreamHub, link padrão do YouTube, WhatsApp,
+// Link do xHub, link padrão do YouTube, WhatsApp,
 // Facebook, Telegram, X, e-mail, cópia e menu do aparelho
 // ==========================================
 async function copiarTextoParaAreaDeTransferencia(texto) {
@@ -3667,10 +3667,10 @@ function abrirMenuCompartilhamento(info) {
     if (!info || !info.link) { castAvisar("<b>Nada para compartilhar</b>"); return; }
     fecharMenuCompartilhamento();
 
-    const titulo = (info.título || info.titulo || "StreamHub");
+    const titulo = (info.título || info.titulo || "xHub");
     const linkSite = linkDeCompartilhamento(info);
     const linkYt = linkPadraoDoYoutube(info);
-    const texto = `Assista "${titulo}" no StreamHub`;
+    const texto = `Assista "${titulo}" no xHub`;
 
     const overlay = document.createElement("div");
     overlay.id = "share-sheet";
@@ -3683,7 +3683,7 @@ function abrirMenuCompartilhamento(info) {
             </div>
             <p class="share-sheet-title">${titulo}</p>
             <div class="share-sheet-grid">
-                <button type="button" class="share-opt" data-share="site"><i class="fas fa-link"></i><span>Link do StreamHub</span></button>
+                <button type="button" class="share-opt" data-share="site"><i class="fas fa-link"></i><span>Link do xHub</span></button>
                 ${linkYt ? '<button type="button" class="share-opt" data-share="youtube"><i class="fab fa-youtube"></i><span>Link do YouTube</span></button>' : ""}
                 <button type="button" class="share-opt" data-share="whatsapp"><i class="fab fa-whatsapp"></i><span>WhatsApp</span></button>
                 <button type="button" class="share-opt" data-share="facebook"><i class="fab fa-facebook"></i><span>Facebook</span></button>
@@ -3723,7 +3723,7 @@ function abrirMenuCompartilhamento(info) {
             const alvo = acao === "youtube" ? linkYt : linkSite;
             castAvisar(acao === "youtube"
                 ? "<b>Link do YouTube selecionado</b><br>Escolha agora por onde compartilhar."
-                : "<b>Link do StreamHub selecionado</b><br>Escolha agora por onde compartilhar.");
+                : "<b>Link do xHub selecionado</b><br>Escolha agora por onde compartilhar.");
             const campo = document.getElementById("share-sheet-link");
             if (campo) campo.value = alvo;
             return;
@@ -3971,7 +3971,7 @@ document.addEventListener("click", (e) => {
 (function () {
     "use strict";
 
-    const CHAVE_BG = "streamhub_bg_play";
+    const CHAVE_BG = "xHub_bg_play";
     let bgAtivo = false;
     try { bgAtivo = localStorage.getItem(CHAVE_BG) === "1"; } catch (e) { bgAtivo = false; }
 
@@ -4045,7 +4045,7 @@ document.addEventListener("click", (e) => {
         const f = faixaAtual();
         return (f && (f["título"] || f.titulo)) ||
             document.getElementById("current-track-title")?.innerText ||
-            "StreamHub";
+            "xHub";
     }
 
     function capaAtual() {
@@ -4101,7 +4101,7 @@ document.addEventListener("click", (e) => {
                 const url = criarUrlSilencio();
                 if (!url) return;
                 audioSilencioso = document.createElement("audio");
-                audioSilencioso.id = "streamhub-silencio";
+                audioSilencioso.id = "xHub-silencio";
                 audioSilencioso.src = url;
                 audioSilencioso.loop = true;
                 audioSilencioso.volume = 1;
@@ -4169,8 +4169,8 @@ document.addEventListener("click", (e) => {
             const capa = capaAtual();
             navigator.mediaSession.metadata = new MediaMetadata({
                 title: tituloAtual(),
-                artist: "StreamHub",
-                album: "StreamHub by Di Workin'",
+                artist: "xHub",
+                album: "xHub",
                 artwork: capa
                     ? [
                         { src: capa, sizes: "256x256", type: "image/jpeg" },
@@ -4499,7 +4499,7 @@ document.addEventListener("click", (e) => {
         ctx.fillText(texto, L / 2, A / 2);
         ctx.font = "16px Arial, sans-serif";
         ctx.fillStyle = "#bbb";
-        ctx.fillText(usuarioPausou ? "StreamHub • pausado" : "StreamHub • tocando", L / 2, A / 2 + 32);
+        ctx.fillText(usuarioPausou ? "xHub • pausado" : "xHub • tocando", L / 2, A / 2 + 32);
     }
 
     function esperarEvento(el, evento, ms) {
@@ -4724,7 +4724,7 @@ document.addEventListener("click", (e) => {
     window.addEventListener("pagehide", () => { desligarAudioSilencioso(); });
 
     // Expõe para uso externo, sem alterar nada mais do app
-    window.streamhubPip = { alternar: alternarPip, fechar: fecharPip, segundoPlano: definirSegundoPlano };
+    window.xHubPip = { alternar: alternarPip, fechar: fecharPip, segundoPlano: definirSegundoPlano };
 })();
 
 
@@ -4883,7 +4883,7 @@ function favFiltrar(lista, campos) {
 function favExportar() {
     const blob = new Blob([JSON.stringify(favoritos, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'streamhub-favoritos.json'; a.click();
+    a.href = URL.createObjectURL(blob); a.download = 'xHub-favoritos.json'; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function favImportar() {
@@ -5276,7 +5276,7 @@ document.addEventListener('DOMContentLoaded', atualizarBotaoFavoritoDoPlayer);
    Como áudio não tem imagem, exibimos a capa da mídia:
    1) capa embutida nas tags do arquivo (ID3 / MP4 / FLAC / OGG)
    2) capa cadastrada no acervo
-   3) logo do StreamHub como último recurso
+   3) logo do xHub como último recurso
    ========================================== */
 
 const EXTENSOES_AUDIO = [
@@ -5387,9 +5387,9 @@ function atualizarMetadadosDoSistema(titulo, artista, capa) {
     try {
         if (!('mediaSession' in navigator)) return;
         navigator.mediaSession.metadata = new window.MediaMetadata({
-            title: titulo || 'StreamHub',
+            title: titulo || 'xHub',
             artist: artista || '',
-            album: 'StreamHub',
+            album: 'xHub',
             artwork: capa ? [{ src: capa, sizes: '512x512', type: 'image/jpeg' }] : []
         });
         try { navigator.mediaSession.setActionHandler('previoustrack', () => voltarFaixa()); } catch (e) {}
@@ -5749,7 +5749,7 @@ function tocarAudioNoPlayer(track, link, rawPlayerEl) {
                         <button class="guest-icon-btn guest-nav-arrow" id="guest-btn-fwd" title="Avançar" aria-label="Avançar" disabled><i class="fas fa-arrow-right"></i></button>
                     </div>
                     <div class="guest-brand" id="guest-brand" title="Início">
-                        <i class="fab fa-youtube"></i><span>StreamHub <small>Livre</small></span>
+                        <i class="fab fa-youtube"></i><span>xHub <small>Livre</small></span>
                     </div>
                 </div>
                 <div class="guest-header-center">
@@ -5761,7 +5761,7 @@ function tocarAudioNoPlayer(track, link, rawPlayerEl) {
                 <div class="guest-header-right">
                     <button class="guest-icon-btn guest-only-mobile" id="guest-btn-search-mobile" title="Pesquisar"><i class="fas fa-search"></i></button>
                     <button class="guest-btn-login" id="guest-btn-entrar"><i class="fas fa-right-to-bracket"></i> <span>Entrar / Cadastrar</span></button>
-                    <button class="guest-btn-voltar-app" id="guest-btn-voltar-app" title="Voltar para o StreamHub"><i class="fas fa-arrow-right-from-bracket"></i> <span>Voltar ao StreamHub</span></button>
+                    <button class="guest-btn-voltar-app" id="guest-btn-voltar-app" title="Voltar para o xHub"><i class="fas fa-arrow-right-from-bracket"></i> <span>Voltar ao xHub</span></button>
                 </div>
             </header>
 
@@ -6117,7 +6117,7 @@ function tocarAudioNoPlayer(track, link, rawPlayerEl) {
     // Atalho usado pelo botão do cabeçalho da área logada
     window.abrirMiniYoutube = function () { window.abrirModoGuest({ logado: true }); };
 
-    // Fecha o Mini YouTube e volta para o StreamHub (usuário logado)
+    // Fecha o Mini YouTube e volta para o xHub (usuário logado)
     function fecharMiniYoutube() {
         pararReproducao();
         document.getElementById("guest-container")?.classList.add("hidden");
@@ -7083,23 +7083,23 @@ function tocarAudioNoPlayer(track, link, rawPlayerEl) {
     // Mantém sempre uma entrada "guarda" no histórico para que o voltar
     // nativo nunca saia do app.
     try {
-        history.replaceState({ streamhubBase: true }, "", location.href);
-        history.pushState({ streamhubGuard: true }, "", location.href);
+        history.replaceState({ xHubBase: true }, "", location.href);
+        history.pushState({ xHubGuard: true }, "", location.href);
     } catch (e) {}
 
     window.addEventListener("popstate", function (ev) {
         // Endereço novo digitado/colado na barra: deixa as rotas tratarem
         // e recoloca a guarda por cima dele.
         if (!ev.state) {
-            setTimeout(() => { try { history.pushState({ streamhubGuard: true }, "", location.href); } catch (e) {} }, 0);
+            setTimeout(() => { try { history.pushState({ xHubGuard: true }, "", location.href); } catch (e) {} }, 0);
             return;
         }
-        if (!ev.state.streamhubBase) return;
+        if (!ev.state.xHubbBase) return;
         let desfez = false;
         try { desfez = desfazerUltimaAcao(); } catch (e) { console.warn("Voltar:", e); }
         if (desfez) {
             // A tela anterior já regravou o endereço; recoloca a guarda com ele
-            try { history.pushState({ streamhubGuard: true }, "", location.href); } catch (e) {}
+            try { history.pushState({ xHubGuard: true }, "", location.href); } catch (e) {}
         } else {
             // Nada mais a desfazer: volta normalmente para a página anterior
             try { history.back(); } catch (e) {}
@@ -7908,7 +7908,7 @@ async function sondarEReproduzir(track, link, video, iframe, index) {
     const TAMANHOS = { auto: { rotulo: "Automático", tag: "A", largura: null }, pequeno: { rotulo: "Pequeno", tag: "P", largura: 420 }, medio: { rotulo: "Médio", tag: "M", largura: 760 }, grande: { rotulo: "Grande", tag: "G", largura: 1180 } };
     const ORDEM = ["auto", "pequeno", "medio", "grande"];
     let tamanho = "auto";
-    try { tamanho = localStorage.getItem("streamhub_player_tamanho") || "auto"; } catch (e) {}
+    try { tamanho = localStorage.getItem("xHub_player_tamanho") || "auto"; } catch (e) {}
     if (!TAMANHOS[tamanho]) tamanho = "auto";
     let aspecto = 16 / 9;
     const cacheAspecto = {};
@@ -7948,7 +7948,7 @@ async function sondarEReproduzir(track, link, video, iframe, index) {
 
     function trocarTamanho() {
         tamanho = ORDEM[(ORDEM.indexOf(tamanho) + 1) % ORDEM.length];
-        try { localStorage.setItem("streamhub_player_tamanho", tamanho); } catch (e) {}
+        try { localStorage.setItem("xHub_player_tamanho", tamanho); } catch (e) {}
         const p = P();
         if (p) {
             // Volta para a posição central e aplica o tamanho escolhido
